@@ -1,0 +1,26 @@
+Options -Indexes
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /lead_capture_application/
+
+    # Skip rewrite for existing files/dirs
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # API routes
+    RewriteRule ^leads/report/?$      api/report.php [QSA,L]
+    RewriteRule ^leads/([0-9]+)/?$    api/leads.php?id=$1 [QSA,L]
+    RewriteRule ^leads/?$             api/leads.php [QSA,L]
+
+    # Public pages
+    RewriteRule ^login/?$     public/login.php [QSA,L]
+    RewriteRule ^logout/?$    public/logout.php [QSA,L]
+    RewriteRule ^dashboard/?$ public/dashboard.php [QSA,L]
+
+    # Root
+    RewriteRule ^$ public/index.php [QSA,L]
+
+</IfModule>
